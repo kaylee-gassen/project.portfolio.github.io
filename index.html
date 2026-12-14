@@ -1,881 +1,114 @@
-DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kaylee Gassen — Program Manager | Healthcare Operations</title>
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaylee Gassen</title>
+<meta name="description" content="Kaylee Gassen runs programs in healthcare and builds small tools to fix the things that go wrong. Based in Denver, hoping to move to the Netherlands or Belgium.">
 <style>
-  :root {
-    --bg: #FAF9F6; --surface: #FFFFFF; --surface-alt: #F3F2EE;
-    --border: #E5E4DF; --border-strong: #C9C7BF;
-    --ink: #14151A; --sub: #4F5361; --dim: #767B8A;
-    --accent: #1B5E4B; --accent-hover: #144738; --accent-soft: rgba(27, 94, 75, 0.08);
-    --amber: #B45309; --amber-soft: rgba(217, 119, 6, 0.12);
-    --red: #B91C1C; --red-soft: rgba(220, 38, 38, 0.10);
-    --green: #15803D; --green-soft: rgba(22, 163, 74, 0.11);
-    --nav-bg: rgba(250, 249, 246, 0.94);
-    --serif: 'Instrument Serif', Georgia, serif;
-    --sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
-    --mono: 'JetBrains Mono', monospace;
-    --radius: 6px; --max: 1120px;
-  }
-  [data-theme="dark"] {
-    --bg: #0E1116; --surface: #151921; --surface-alt: #1C212B;
-    --border: #252B36; --border-strong: #374050;
-    --ink: #F1F3F5; --sub: #A3ABB8; --dim: #6E7787;
-    --accent: #34D399; --accent-hover: #10B981; --accent-soft: rgba(52, 211, 153, 0.12);
-    --amber: #FBBF24; --amber-soft: rgba(251, 191, 36, 0.14);
-    --red: #F87171; --red-soft: rgba(248, 113, 113, 0.14);
-    --green: #4ADE80; --green-soft: rgba(74, 222, 128, 0.14);
-    --nav-bg: rgba(14, 17, 22, 0.94);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
-  .container { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
-  section { padding: 72px 0; border-top: 1px solid var(--border); scroll-margin-top: 64px; }
-  .eyebrow { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 10px; }
-  h1 { font-family: var(--serif); font-size: clamp(2.6rem, 5.2vw, 4.1rem); font-weight: 400; line-height: 1.08; margin-bottom: 20px; }
-  h2 { font-family: var(--serif); font-size: clamp(2rem, 3.6vw, 2.75rem); font-weight: 400; line-height: 1.15; margin-bottom: 14px; }
-  h3 { font-size: 1.05rem; font-weight: 600; }
-  h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; }
-  .mono { font-family: var(--mono); }
-  nav { position: sticky; top: 0; z-index: 100; height: 64px; background: var(--nav-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-  .nav-inner { max-width: var(--max); margin: 0 auto; padding: 0 28px; height: 100%; display: flex; align-items: center; justify-content: space-between; }
-  .brand { font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; }
-  .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-  .nav-links { display: flex; align-items: center; gap: 22px; list-style: none; }
-  .nav-links a { font-size: 13px; font-weight: 500; color: var(--sub); text-decoration: none; }
-  .nav-links a:hover { color: var(--ink); }
-  .nav-actions { display: flex; align-items: center; gap: 10px; }
-  .btn { display: inline-flex; align-items: center; gap: 7px; font-family: var(--sans); font-size: 13px; font-weight: 600; padding: 9px 16px; border-radius: var(--radius); border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); text-decoration: none; cursor: pointer; }
-  .btn:hover { border-color: var(--accent); color: var(--accent); }
-  .btn-primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
-  [data-theme="dark"] .btn-primary { color: #0B1116; }
-  .btn-sm { padding: 6px 12px; font-size: 12px; }
-  .btn-xs { padding: 4px 9px; font-size: 11px; }
-  .hero { border-top: none; padding: 64px 0 60px; }
-  .hero-grid { display: grid; grid-template-columns: 1.45fr 0.85fr; gap: 48px; align-items: center; }
-  .status-pill { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--border); padding: 5px 12px; border-radius: 999px; margin-bottom: 20px; }
-  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-  .hero-lead { font-size: 16px; color: var(--sub); max-width: 600px; margin-bottom: 22px; line-height: 1.7; }
-  .cred-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 26px; }
-  .cred-tag { font-family: var(--mono); font-size: 11px; padding: 4px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; color: var(--sub); }
-  .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
-  .hero-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
-  .hero-photo { width: 100%; aspect-ratio: 4/4.2; object-fit: cover; border-radius: 4px; background: var(--surface-alt); margin-bottom: 14px; display: block; }
-  .hero-card-meta { font-family: var(--mono); font-size: 11px; color: var(--sub); display: flex; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 12px; }
-  .metrics-bar { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); }
-  .metric-cell { padding: 24px 20px; border-right: 1px solid var(--border); }
-  .metric-cell:last-child { border-right: none; }
-  .metric-val { font-family: var(--mono); font-size: 22px; font-weight: 600; color: var(--ink); line-height: 1.2; margin-bottom: 6px; }
-  .metric-val span { color: var(--accent); }
-  .metric-label { font-size: 12px; color: var(--sub); line-height: 1.45; }
-  .tool-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 22px 0 18px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
-  .tool-tab { font-family: var(--mono); font-size: 11.5px; padding: 8px 13px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); color: var(--sub); cursor: pointer; }
-  .tool-tab.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; font-weight: 600; }
-  [data-theme="dark"] .tool-tab.active { color: #0B1116; }
-  .tool-panel { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; }
-  .tool-panel.active { display: block; }
-  .panel-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
-  .panel-desc { font-size: 13.5px; color: var(--sub); max-width: 680px; margin-top: 4px; }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  .card-box { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
-  .kpi-mini-val { font-family: var(--mono); font-size: 22px; font-weight: 600; margin: 4px 0; }
-  .kpi-mini-delta { font-family: var(--mono); font-size: 11px; color: var(--green); }
-  .field-label { display: block; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sub); margin-bottom: 6px; }
-  .input, .select, .textarea { width: 100%; padding: 9px 12px; background: var(--bg); border: 1px solid var(--border-strong); border-radius: var(--radius); color: var(--ink); font-family: var(--sans); font-size: 13.5px; outline: none; }
-  .textarea { resize: vertical; min-height: 155px; line-height: 1.55; }
-  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
-  th { background: var(--surface-alt); font-family: var(--mono); font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--sub); padding: 10px 12px; border-bottom: 1px solid var(--border); }
-  td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-  tr:last-child td { border-bottom: none; }
-  [contenteditable="true"]:focus { background: var(--accent-soft); outline: 2px solid var(--accent); }
-  .badge { display: inline-block; font-family: var(--mono); font-size: 10.5px; font-weight: 600; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; }
-  .badge-green { background: var(--green-soft); color: var(--green); }
-  .badge-amber { background: var(--amber-soft); color: var(--amber); }
-  .badge-red { background: var(--red-soft); color: var(--red); }
-  .bar-row { margin-bottom: 12px; }
-  .bar-meta { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; font-family: var(--mono); }
-  .bar-track { height: 8px; background: var(--surface-alt); border-radius: 4px; overflow: hidden; }
-  .bar-fill { height: 100%; background: var(--accent); border-radius: 4px; }
-  .dmaic-steps { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
-  .dmaic-btn { flex: 1; min-width: 110px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; text-align: left; color: var(--ink); }
-  .dmaic-btn strong { display: block; font-family: var(--mono); font-size: 13px; color: var(--accent); }
-  .dmaic-btn span { font-size: 12px; color: var(--sub); }
-.dmaic-btn.active { border-color: var(--accent); background: var(--accent-soft); }
-  .dmaic-pane, .tpl-pane { display: none; }
-  .dmaic-pane.active, .tpl-pane.active { display: block; }
-  .sub-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-  .sub-tab { font-family: var(--mono); font-size: 11.5px; padding: 6px 11px; border: 1px solid var(--border); background: var(--bg); color: var(--sub); border-radius: 4px; cursor: pointer; }
-  .sub-tab.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); font-weight: 600; }
-  .exp-item { display: grid; grid-template-columns: 240px 1fr; gap: 28px; padding: 26px 0; border-bottom: 1px solid var(--border); }
-  .exp-item:last-child { border-bottom: none; }
-  .exp-date { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 4px; }
-  .exp-org { font-weight: 600; font-size: 14px; color: var(--ink); }
-  .exp-loc { font-size: 12.5px; color: var(--dim); }
-  .exp-list { margin-top: 10px; padding-left: 18px; color: var(--sub); }
-  .exp-list li { margin-bottom: 6px; }
-  .quote-box { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); padding: 26px 30px; border-radius: 0 var(--radius) var(--radius) 0; margin-top: 28px; }
-  .quote-text { font-family: var(--serif); font-size: 1.4rem; line-height: 1.4; margin-bottom: 10px; }
-  .quote-author { font-family: var(--mono); font-size: 12px; color: var(--sub); }
-  .contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
-  .contact-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; text-decoration: none; color: var(--ink); cursor: pointer; }
-  .contact-item:hover { border-color: var(--accent); }
-  footer { border-top: 1px solid var(--border); padding: 26px 0; font-family: var(--mono); font-size: 12px; color: var(--dim); }
-  @media print { nav, .hero, .metrics-bar, #experience, #story, #contact, footer, .tool-tabs, .sub-tabs, .no-print { display: none !important; } body, .tool-panel { background: #fff !important; color: #000 !important; border: none !important; padding: 0 !important; } .tool-panel.active { display: block !important; } }
-  @media (max-width: 900px) { .hero-grid, .grid-2, .exp-item { grid-template-columns: 1fr; } .metrics-bar { grid-template-columns: repeat(2, 1fr); } .grid-4, .contact-cards { grid-template-columns: 1fr 1fr; } .nav-links { display: none; } }
-  @media (max-width: 540px) { .metrics-bar, .grid-4, .grid-3, .contact-cards { grid-template-columns: 1fr; } }
+:root{--bg:#fbf8f2;--ink:#2a2521;--soft:#6c645b;--line:#e3dccf;--link:#1f5a55;--mark:#f4df7a;--box:#f4efe4}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1a17;--ink:#ece6da;--soft:#a8a093;--line:#39342d;--link:#8fcdc4;--mark:#5d4f12;--box:#25221e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.7 Charter,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.page{max-width:37rem;margin:0 auto;padding:2.2rem 1.4rem 4.5rem}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem;font-size:16px;margin-bottom:3.2rem}
+nav .me{font-weight:bold;color:var(--ink);text-decoration:none;margin-right:auto}
+h1{font-size:2.7rem;line-height:1.1;font-weight:normal;margin:0 0 1.3rem}
+h2{font-size:1.55rem;font-weight:normal;font-style:italic;margin:3.4rem 0 .7rem}
+p{margin:0 0 1.15rem}
+mark{background:linear-gradient(transparent 58%,var(--mark) 58%);color:inherit}
+.photo{float:right;width:148px;height:148px;object-fit:cover;margin:.3rem 0 .8rem 1.3rem;border:6px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.22);transform:rotate(2.2deg)}
+.small{font-size:16px;color:var(--soft)}
+ul.plain{list-style:none;padding:0;margin:0 0 1.2rem}
+ul.plain li{padding:.45rem 0;border-top:1px solid var(--line)}
+ul.plain li:last-child{border-bottom:1px solid var(--line)}
+ul.plain .when{color:var(--soft);font-size:16px;white-space:nowrap}
+ul.plain li.row{display:flex;justify-content:space-between;gap:1rem}
+ul.made{padding-left:1.2rem;margin:1.4rem 0}
+ul.made li{margin-bottom:.9rem}
+.calc{background:var(--box);border:1px solid var(--line);padding:1.1rem 1.2rem 1rem;margin:1.4rem 0 1.6rem}
+.calc b{display:block;margin-bottom:.6rem}
+.calc label{display:inline-block;font-size:16px;color:var(--soft);margin:0 1rem .4rem 0}
+.calc input{width:5.5rem;font:inherit;font-size:17px;padding:.25rem .4rem;margin-left:.3rem;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.calc output{display:block;margin-top:.5rem;min-height:1.7em;font-style:italic}
+.sign{font-family:"Segoe Script","Bradley Hand","Brush Script MT","Snell Roundhand",cursive;font-size:1.7rem;margin:1.6rem 0 0}
+footer{margin-top:3rem;font-size:15px;color:var(--soft)}
+@media (max-width:520px){body{font-size:18px}h1{font-size:2.2rem}.photo{width:120px;height:120px}ul.plain li.row{display:block}ul.plain .when{display:block}}
 </style>
 </head>
 <body>
-  <nav>
-    <div class="nav-inner">
-      <a href="#top" class="brand"><span class="brand-dot"></span> Kaylee Gassen</a>
-      <ul class="nav-links">
-        <li><a href="#tools">Interactive Tools (7)</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#story">My Story</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <div class="nav-actions">
-        <button class="btn btn-sm" id="themeToggle" type="button">Dark Mode</button>
-        <a href="#contact" class="btn btn-primary btn-sm">Get in Touch</a>
-      </div>
-    </div>
-  </nav>
+<div class="page" id="top">
 
-  <section id="top" class="hero">
-    <div class="container">
-      <div class="hero-grid">
-        <div>
-          <div class="status-pill"><span class="status-dot"></span> Open to PM &amp; Operations Roles · Denver, CO / NL / BE</div>
-          <h1>I notice what isn't working, and I fix it.</h1>
-          <p class="hero-lead">Program Manager &amp; Healthcare Operations Lead. Five years building reporting systems from scratch, redesigning intake workflows, and leading clinical and residential teams with <strong>100% audit compliance</strong>. Based in Denver, CO — open to relocation to the Netherlands or Belgium, as well as remote and hybrid roles.</p>
-          <div class="cred-strip">
-            <span class="cred-tag">Six Sigma Black Belt (AIGPE)</span>
-            <span class="cred-tag">PMP Candidate (Early 2027)</span>
-            <span class="cred-tag">Power BI &amp; DAX</span>
-            <span class="cred-tag">Monday.com</span>
-            <span class="cred-tag">Kipu · MediTech · BlueStep</span>
-            <span class="cred-tag">NCTRC</span>
-          </div>
-          <div class="hero-ctas">
-            <a href="#tools" class="btn btn-primary">Explore 7 Interactive Tools ↓</a>
-            <a href="#experience" class="btn">View Track Record</a>
-          </div>
-        </div>
-        <div class="hero-card">
-          <img src="https://github.io" alt="Kaylee Gassen" class="hero-photo" onerror="this.style.display='none'">
-          <div style="font-weight: 600; font-size: 15px;">Kaylee Gassen</div>
-          <div style="font-size: 13px; color: var(--sub); margin-bottom: 10px;">Program Manager · Clinical &amp; Residential Operations</div>
-          <div class="hero-card-meta"><span>5+ Yrs Experience</span><span>0 Audit Findings</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
+<nav>
+  <a class="me" href="#top">Kaylee Gassen</a>
+  <a href="#now">Right now</a>
+  <a href="#work">Work</a>
+  <a href="#made">Things I made</a>
+  <a href="#contact">Contact</a>
+</nav>
 
-  <div class="metrics-bar">
-    <div class="metric-cell"><div class="metric-val"><span>100%</span></div><div class="metric-label">Documentation compliance across every program &amp; audit</div></div>
-    <div class="metric-cell"><div class="metric-val">47% → <span>86%</span></div><div class="metric-label">Client satisfaction at Mountain Springs Recovery in 8 months</div></div>
-    <div class="metric-cell"><div class="metric-val">34% → <span>68%</span></div><div class="metric-label">Clients staying past 30 days after intake &amp; check-in overhaul</div></div>
-    <div class="metric-cell"><div class="metric-val"><span>+15%</span></div><div class="metric-label">YoY admissions growth after DMAIC scheduling redesign</div></div>
-    <div class="metric-cell"><div class="metric-val"><span>87%</span></div><div class="metric-label">Reporting time cut (3–4 hrs down to &lt;30 min via Power BI)</div></div>
-  </div>
-<section id="tools">
-    <div class="container">
-      <span class="eyebrow">Built From Real Programs</span>
-      <h2>Interactive Operational Tools</h2>
-      <p style="color: var(--sub); max-width: 680px;">Each tool below started as an operational bottleneck on a clinical or residential floor. Click through the tabs to test the dashboards, calculators, formatters, and editable PM templates.</p>
+<h1>Hi, I’m Kaylee.</h1>
 
-      <div class="tool-tabs no-print" role="tablist">
-        <button class="tool-tab active" data-target="panel-kpi" type="button">1. Operations Dashboard</button>
-        <button class="tool-tab" data-target="panel-dmaic" type="button">2. DMAIC Case Study</button>
-        <button class="tool-tab" data-target="panel-retention" type="button">3. 30-Day Retention</button>
-        <button class="tool-tab" data-target="panel-notes" type="button">4. Notes Formatter</button>
-        <button class="tool-tab" data-target="panel-templates" type="button">5. PM Templates (5)</button>
-        <button class="tool-tab" data-target="panel-staff" type="button">6. Staff Tracker</button>
-        <button class="tool-tab" data-target="panel-status" type="button">7. Status Report</button>
-      </div>
+<img class="photo" src="headshot.jpg" alt="Kaylee Gassen" onerror="this.style.display='none'">
 
-      <!-- TOOL 1: OPERATIONS DASHBOARD -->
-      <div id="panel-kpi" class="tool-panel active">
-        <div class="panel-top">
-          <div>
-            <h3>Behavioral Health Operations Dashboard</h3>
-            <p class="panel-desc">Interactive KPI overview modeled after the Power BI reporting suite built at Mountain Springs Recovery (2022–2023).</p>
-          </div>
-          <span class="badge badge-green">Real Program Data</span>
-        </div>
+<p>I run programs in healthcare, and I’m the person who <mark>notices what isn’t working</mark> and can’t leave it alone. Scheduling gaps. Reports nobody wrote yet. Staff who aren’t sure what’s expected of them. I fix those.</p>
 
-        <div class="grid-4" style="margin-bottom: 20px;">
-          <div class="card-box"><div class="field-label">Compliance Rate</div><div class="kpi-mini-val">100%</div><div class="kpi-mini-delta">▲ 0 audit findings</div></div>
-          <div class="card-box"><div class="field-label">Peak Active Clients</div><div class="kpi-mini-val">40</div><div class="kpi-mini-delta">▲ +43% vs launch (28)</div></div>
-          <div class="card-box"><div class="field-label">Client Satisfaction</div><div class="kpi-mini-val">86%</div><div class="kpi-mini-delta">▲ Up from 47% baseline</div></div>
-          <div class="card-box"><div class="field-label">Weekly Reporting</div><div class="kpi-mini-val">&lt;30 min</div><div class="kpi-mini-delta">▲ Down from 3–4 hrs (87% cut)</div></div>
-        </div>
+<p>I started in recreational therapy and ended up in operations. At Mountain Springs Recovery I built a program from nothing. I hired the team, designed the curriculum, and rebuilt the intake process. In eight months, client satisfaction went from 47% to 86%, and the share of clients who stayed past 30 days went from 34% to 68%. I’m still a little proud of that one.</p>
 
-        <div class="grid-2" style="margin-bottom: 20px;">
-          <div class="card-box">
-            <h4>Client Satisfaction &amp; Retention Trajectory (8-Month Arc)</h4>
-            <div class="bar-row"><div class="bar-meta"><span>Baseline Satisfaction (Q1)</span><span>47%</span></div><div class="bar-track"><div class="bar-fill" style="width: 47%; opacity: 0.45;"></div></div></div>
-            <div class="bar-row"><div class="bar-meta"><span>Post-Launch Satisfaction (Q3)</span><span>86%</span></div><div class="bar-track"><div class="bar-fill" style="width: 86%;"></div></div></div>
-            <div class="bar-row"><div class="bar-meta"><span>Baseline 30-Day Retention</span><span>34%</span></div><div class="bar-track"><div class="bar-fill" style="width: 34%; opacity: 0.45;"></div></div></div>
-            <div class="bar-row" style="margin-bottom: 0;"><div class="bar-meta"><span>Post-Overhaul 30-Day Retention</span><span>68%</span></div><div class="bar-track"><div class="bar-fill" style="width: 68%;"></div></div></div>
-          </div>
-          <div class="card-box">
-            <h4>Operational Efficiency &amp; Staff Utilization</h4>
-            <div class="bar-row"><div class="bar-meta"><span>Scheduling Conflict Reduction (28% → 13%)</span><span>-54% conflicts</span></div><div class="bar-track"><div class="bar-fill" style="width: 87%;"></div></div></div>
-            <div class="bar-row"><div class="bar-meta"><span>Clinical &amp; Rec Therapy Utilization</span><span>88%</span></div><div class="bar-track"><div class="bar-fill" style="width: 88%;"></div></div></div>
-            <div class="bar-row"><div class="bar-meta"><span>Weekly Multidisciplinary Cadence</span><span>15+ mtgs/wk</span></div><div class="bar-track"><div class="bar-fill" style="width: 95%;"></div></div></div>
-            <div class="bar-row" style="margin-bottom: 0;"><div class="bar-meta"><span>EMR Documentation Accuracy</span><span>100%</span></div><div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div></div>
-          </div>
-        </div>
+<p>Then I moved to Denver Children’s Home to get hands on experience with youth, in a different part of healthcare. I helped build the treatment curriculum and the onboarding for new staff, and I kept clinical teams, families, and outside agencies talking to each other. Healthcare doesn’t leave much room for error, so I got careful about paperwork, clear about who owns what, and pretty calm when things go sideways.</p>
 
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Program</th><th>Period</th><th>EMR / Platform</th><th>Compliance</th><th>Audit Findings</th><th>Status</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Integrative Recovery Program (MSR)</strong></td><td class="mono">2022–2023</td><td>Kipu · Power BI</td><td class="mono">100%</td><td class="mono">0</td><td><span class="badge badge-green">Clean</span></td></tr>
-              <tr><td><strong>Residential Youth Facility (DCH)</strong></td><td class="mono">2023–2026</td><td>BlueStep · Excel</td><td class="mono">100%</td><td class="mono">0</td><td><span class="badge badge-green">Clean</span></td></tr>
-              <tr><td><strong>Youth Group Home Operations (DCH)</strong></td><td class="mono">2026–Present</td><td>BlueStep · Monday.com</td><td class="mono">100%</td><td class="mono">0</td><td><span class="badge badge-green">Clean</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+<p>Before all that I was a full time student athlete, which is where I learned to juggle a packed schedule.</p>
 
-      <!-- TOOL 2: DMAIC CASE STUDY -->
-      <div id="panel-dmaic" class="tool-panel">
-        <div class="panel-top">
-          <div>
-            <h3>Six Sigma Black Belt Case Study — Intake &amp; Scheduling Overhaul</h3>
-            <p class="panel-desc">Click each DMAIC phase below to inspect the problem statement, baseline metrics, root cause analysis, and verified outcomes.</p>
-          </div>
-          <span class="badge badge-green">AIGPE Black Belt</span>
-        </div>
+<h2 id="now">Right now</h2>
+<p>I’m looking for project, program, or customer success work in healthcare, life sciences, or health tech. I’m in Denver, and I’d really like to move to the Netherlands or Belgium. To get ready, I’m learning Dutch (slowly), working through IT basics, and studying for the PMP, which I take in early 2027.</p>
 
-        <div class="dmaic-steps">
-          <button class="dmaic-btn active" data-dmaic="d-pane" type="button"><strong>D — Define</strong><span>Scope &amp; Goal</span></button>
-          <button class="dmaic-btn" data-dmaic="m-pane" type="button"><strong>M — Measure</strong><span>Baseline KPIs</span></button>
-          <button class="dmaic-btn" data-dmaic="a-pane" type="button"><strong>A — Analyze</strong><span>Root Causes</span></button>
-          <button class="dmaic-btn" data-dmaic="i-pane" type="button"><strong>I — Improve</strong><span>5 Interventions</span></button>
-          <button class="dmaic-btn" data-dmaic="c-pane" type="button"><strong>C — Control</strong><span>Sustained Results</span></button>
-        </div>
+<h2 id="work">Where I’ve worked</h2>
+<ul class="plain">
+  <li class="row"><span>Program Lead, Denver Children’s Home</span><span class="when">2023 to now</span></li>
+  <li class="row"><span>Program Manager, Clinical Operations, Mountain Springs Recovery</span><span class="when">2022 to 2023</span></li>
+  <li class="row"><span>Program Lead Therapist, Tampa Community Hospital</span><span class="when">2021</span></li>
+</ul>
+<p class="small">I have a B.S. in Recreational Therapy from Nova Southeastern University (2021), I’m a Certified Recreational Therapist, and I hold a Six Sigma Black Belt. Here’s <a href="Kaylee_Gassen_Resume.pdf">my resume</a> if you want the full list.</p>
 
-        <div id="d-pane" class="dmaic-pane active">
-          <div class="grid-2">
-            <div class="card-box"><h4>Problem Statement</h4><p style="font-size: 13.5px; color: var(--sub);">Behavioral health program operations lacked centralized scheduling, compliance tracking, and KPI reporting. Scheduling conflicts occurred in <strong>28% of planned sessions</strong>, documentation compliance sat at 94%, and weekly leadership reporting required 3–4 hours of manual assembly.</p></div>
-            <div class="card-box"><h4>Goal Statement</h4><p style="font-size: 13.5px; color: var(--sub);">Within 6 months: reduce scheduling conflicts by ≥15 percentage points, reach 100% documentation compliance, grow monthly admissions by ≥10%, and cut manual weekly reporting time by ≥50%.</p></div>
-          </div>
-        </div>
-        <div id="m-pane" class="dmaic-pane">
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Metric</th><th>Q1 Baseline</th><th>Target</th><th>Data Source</th></tr></thead>
-              <tbody>
-                <tr><td>Scheduling Conflict Rate</td><td class="mono">28%</td><td class="mono">≤ 13%</td><td>Master calendar &amp; weekly audit</td></tr>
-                <tr><td>Documentation Compliance</td><td class="mono">94%</td><td class="mono">100%</td><td>Kipu EMR weekly sweep</td></tr>
-                <tr><td>Monthly Admissions (Avg)</td><td class="mono">28</td><td class="mono">≥ 34</td><td>Intake admissions log</td></tr>
-                <tr><td>Weekly Reporting Time</td><td class="mono">3–4 hours</td><td class="mono">≤ 1.5 hrs</td><td>Staff time logs</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <div id="a-pane" class="dmaic-pane">
-          <div class="grid-2">
-            <div class="card-box"><h4>People &amp; Process Root Causes</h4><ul class="exp-list" style="font-size: 13px;"><li>Unclear role boundaries between clinical and ops staff during client intake.</li><li>Ad-hoc shift handoffs without a standardized written format.</li><li>No documented scheduling SOPs or 48-hour conflict escalation rules.</li></ul></div>
-            <div class="card-box"><h4>Systems &amp; Data Root Causes</h4><ul class="exp-list" style="font-size: 13px;"><li>Floor scheduling and EMR platforms operated in disconnected silos.</li><li>Duplicate manual data entry across three separate spreadsheets.</li><li>Leadership made staffing decisions without real-time discharge visibility.</li></ul></div>
-          </div>
-        </div>
-        <div id="i-pane" class="dmaic-pane">
-<div class="card-box"><h4>Five Core Operational Interventions</h4><ol class="exp-list" style="font-size: 13.5px;"><li><strong>Power BI Operations Dashboard:</strong> Consolidated scheduling, compliance, and admissions into one view.</li><li><strong>Standardized Meeting Cadence:</strong> Weekly reviews with 48-hour conflict resolution protocols.</li><li><strong>EMR Documentation Protocol:</strong> Real-time audit triggers and weekly pre-audit checklists.</li><li><strong>Three Standardized Treatment Tracks:</strong> Stabilized the first 30 days of client experience.</li><li><strong>Cross-Department RACI Matrix:</strong> Eliminated ownership gaps across clinical, ops, and admin.</li></ol></div>
-        </div>
-        <div id="c-pane" class="dmaic-pane">
-          <div class="grid-4">
-            <div class="card-box"><div class="field-label">Scheduling Conflicts</div><div class="kpi-mini-val">28% → 13%</div><div class="kpi-mini-delta">-15 percentage points</div></div>
-            <div class="card-box"><div class="field-label">EMR Compliance</div><div class="kpi-mini-val">94% → 100%</div><div class="kpi-mini-delta">Zero audit findings</div></div>
-            <div class="card-box"><div class="field-label">Monthly Admissions</div><div class="kpi-mini-val">28 → 40</div><div class="kpi-mini-delta">+15% YoY growth</div></div>
-            <div class="card-box"><div class="field-label">Report Generation</div><div class="kpi-mini-val">3.5h → 30m</div><div class="kpi-mini-delta">87% time saved</div></div>
-          </div>
-        </div>
-      </div>
+<h2 id="made">Things I made</h2>
+<p>When a spreadsheet and a clear owner can fix something, I build the tool. These all run in your browser and don’t send anything anywhere.</p>
 
-      <!-- TOOL 3: 30-DAY RETENTION CALCULATOR -->
-      <div id="panel-retention" class="tool-panel">
-        <div class="panel-top">
-          <div>
-            <h3>30-Day Client Retention Calculator &amp; Check-In Rhythm</h3>
-            <p class="panel-desc">Built to track whether onboarding changes keep new clients engaged past the critical 30-day mark. Runs locally in your browser.</p>
-          </div>
-          <span class="badge badge-green">Live Calculator</span>
-        </div>
+<div class="calc">
+  <b>Try this one: how many new clients stay past day 30?</b>
+  <label>Started <input id="a" type="number" min="0" inputmode="numeric" placeholder="40"></label>
+  <label>Still here at day 30 <input id="b" type="number" min="0" inputmode="numeric" placeholder="27"></label>
+  <output id="out" aria-live="polite">Type in two numbers.</output>
+</div>
 
-        <div class="grid-2">
-          <div class="card-box">
-            <h4>Calculate 30-Day Retention</h4>
-            <div style="margin-bottom: 12px; margin-top: 12px;">
-              <label class="field-label" for="retStarted">Clients who started (Cohort Size)</label>
-              <input class="input" type="number" id="retStarted" min="1" value="50">
-            </div>
-            <div style="margin-bottom: 18px;">
-              <label class="field-label" for="retStayed">Of those, still active after 30 days</label>
-              <input class="input" type="number" id="retStayed" min="0" value="34">
-            </div>
-            <div style="padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);">
-              <div class="field-label">30-Day Retention Rate</div>
-              <div id="retOutput" class="mono" style="font-size: 32px; font-weight: 600; color: var(--accent);">68.0%</div>
-              <div id="retFeedback" style="font-size: 12.5px; color: var(--sub); margin-top: 4px;">Matches post-overhaul benchmark (68% vs. 34% baseline).</div>
-            </div>
-          </div>
+<ul class="made">
+  <li><a href="tools.html#panel-notes">Meeting notes formatter.</a> Paste messy notes and get back who’s doing what by when. It’s just pattern matching, no AI.</li>
+  <li><a href="tools.html#panel-templates">Project templates.</a> A charter, risk register, RACI, KPI tracker, and a DMAIC worksheet. Fill them in and print to PDF.</li>
+  <li><a href="tools.html#panel-staff">Staff training tracker.</a> Training modules and supervision sessions for each person, in one place.</li>
+  <li><a href="tools.html#panel-status">Weekly status report.</a> The one-pager I’d hand to leadership. Click a status to change it.</li>
+  <li><a href="tools.html#panel-kpi">A sample dashboard.</a> This is how I lay out program reporting. The numbers are made up.</li>
+</ul>
+<p class="small">Or see <a href="tools.html">all of them on one page</a>.</p>
 
-          <div class="card-box">
-            <h4>My 30-Day Check-In Rhythm for a New Client</h4>
-            <div class="table-wrap" style="margin-top: 12px;">
-              <table>
-                <thead><tr><th>Milestone</th><th>Focus &amp; Action</th></tr></thead>
-                <tbody>
-                  <tr><td class="mono"><strong>Day 1</strong></td><td>Welcome, orientation, and written plan</td></tr>
-                  <tr><td class="mono"><strong>Day 3</strong></td><td>First 1:1 check-in; resolve early questions</td></tr>
-                  <tr><td class="mono"><strong>Day 7</strong></td><td>Structured pulse check: what's working, what isn't</td></tr>
-                  <tr><td class="mono"><strong>Day 14</strong></td><td>Adjust care plan with the multidisciplinary team</td></tr>
-                  <tr><td class="mono"><strong>Day 30</strong></td><td>Formal milestone review and next-step planning</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
+<h2 id="contact">Say hi</h2>
+<p>You can email me at <a href="mailto:kayleegassen@gmail.com">kayleegassen@gmail.com</a>, or find me on <a href="https://www.linkedin.com/in/kayleegassen/" target="_blank" rel="noopener noreferrer">LinkedIn</a>. If something in your program needs an owner, I’d love to hear about it.</p>
+<p class="sign">Kaylee</p>
 
-      <!-- TOOL 4: MEETING NOTES FORMATTER -->
-      <div id="panel-notes" class="tool-panel">
-        <div class="panel-top">
-          <div>
-            <h3>Structured Meeting Notes Formatter</h3>
-            <p class="panel-desc">Paste raw notes from a team review or care coordination call. Automatically extracts decisions, action items, and follow-ups.</p>
-          </div>
-          <div style="display: flex; gap: 8px;">
-            <button class="btn btn-sm" id="loadSampleNotesBtn" type="button">Load Example</button>
-            <button class="btn btn-sm" id="clearNotesBtn" type="button">Clear</button>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <div style="margin-bottom: 12px;">
-              <label class="field-label" for="meetingType">Meeting Type</label>
-              <select class="select" id="meetingType">
-                <option value="Weekly Multidisciplinary Review">Weekly Multidisciplinary Review</option>
-                <option value="Clinical Supervision Session">Clinical Supervision Session</option>
-                <option value="Care Coordination & Family Meeting">Care Coordination &amp; Family Meeting</option>
-                <option value="Leadership / Operations Briefing">Leadership / Operations Briefing</option>
-              </select>
-            </div>
-            <label class="field-label" for="rawNotesInput">Raw Notes (include names + "will" / "needs to" / "decided")</label>
-            <textarea class="textarea" id="rawNotesInput" placeholder="Paste rough meeting notes here..."></textarea>
-            <div style="margin-top: 12px;">
-              <button class="btn btn-primary" id="formatNotesBtn" type="button">Format Notes →</button>
-            </div>
-          </div>
-          <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-              <span class="field-label" style="margin-bottom: 0;">Structured Summary</span>
-              <button class="btn btn-xs" id="copyFormattedBtn" type="button">Copy Output</button>
-            </div>
-            <pre id="formattedNotesOut" style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; min-height: 235px; white-space: pre-wrap; font-family: var(--mono); font-size: 12px; color: var(--ink); line-height: 1.55;">Click "Load Example" then "Format Notes" to see structured output.</pre>
-          </div>
-        </div>
-      </div>
-<!-- TOOL 5: HEALTHCARE PM TEMPLATE LIBRARY -->
-      <div id="panel-templates" class="tool-panel">
-        <div class="panel-top">
-          <div>
-            <h3>Healthcare PM Template Library</h3>
-            <p class="panel-desc">Click any cell to edit live, calculate risk scores, or export the active template cleanly to PDF.</p>
-          </div>
-          <button class="btn btn-primary btn-sm no-print" onclick="window.print()" type="button">Print / Export PDF</button>
-        </div>
-
-        <div class="sub-tabs no-print">
-          <button class="sub-tab active" data-tpl="tpl-charter" type="button">Project Charter</button>
-          <button class="sub-tab" data-tpl="tpl-risk" type="button">Risk Register</button>
-          <button class="sub-tab" data-tpl="tpl-raci" type="button">RACI Matrix</button>
-          <button class="sub-tab" data-tpl="tpl-kpi" type="button">Weekly KPI Tracker</button>
-          <button class="sub-tab" data-tpl="tpl-dmaic" type="button">DMAIC Worksheet</button>
-        </div>
-
-        <div id="tpl-charter" class="tpl-pane active">
-          <div class="table-wrap">
-            <table>
-              <tbody>
-                <tr><th style="width: 220px;">Project Name</th><td contenteditable="true">Residential Intake &amp; Onboarding Redesign</td></tr>
-                <tr><th>Project Manager</th><td contenteditable="true">Kaylee Gassen, Six Sigma Black Belt</td></tr>
-                <tr><th>Department</th><td contenteditable="true">Healthcare Operations / Behavioral Health</td></tr>
-                <tr><th>Problem Statement</th><td contenteditable="true">Fragmented intake handoffs cause 28% scheduling conflicts and early 30-day client attrition.</td></tr>
-                <tr><th>Success Metrics (KPIs)</th><td contenteditable="true">≥85% client satisfaction; ≥65% 30-day retention; 100% EMR audit compliance.</td></tr>
-                <tr><th>Key Stakeholders</th><td contenteditable="true">Clinical Director, Operations Lead, Compliance Officer, Intake Coordinator</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div id="tpl-risk" class="tpl-pane">
-          <div class="table-wrap">
-            <table id="riskTable">
-              <thead><tr><th>ID</th><th>Risk Description</th><th>L (1-5)</th><th>I (1-5)</th><th>Score</th><th>Level</th><th>Mitigation Strategy</th></tr></thead>
-              <tbody>
-                <tr><td class="mono">R-01</td><td contenteditable="true">Staff turnover disrupts floor coverage</td><td contenteditable="true" class="risk-num">3</td><td contenteditable="true" class="risk-num">4</td><td class="mono risk-score">12</td><td><span class="badge badge-red risk-lvl">HIGH</span></td><td contenteditable="true">Cross-train 2+ float staff; maintain documented SOPs</td></tr>
-                <tr><td class="mono">R-02</td><td contenteditable="true">State regulatory audit requirement update</td><td contenteditable="true" class="risk-num">2</td><td contenteditable="true" class="risk-num">5</td><td class="mono risk-score">10</td><td><span class="badge badge-red risk-lvl">HIGH</span></td><td contenteditable="true">Monthly regulatory sweep &amp; weekly EMR audit checklist</td></tr>
-                <tr><td class="mono">R-03</td><td contenteditable="true">EMR system downtime during shift change</td><td contenteditable="true" class="risk-num">2</td><td contenteditable="true" class="risk-num">3</td><td class="mono risk-score">6</td><td><span class="badge badge-amber risk-lvl">MED</span></td><td contenteditable="true">Offline paper backup packet &amp; IT escalation path</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div id="tpl-raci" class="tpl-pane">
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Deliverable / Workflow</th><th>Program Mgr</th><th>Clinical Lead</th><th>Ops Director</th><th>Compliance</th></tr></thead>
-              <tbody>
-                <tr><td>Program Curriculum &amp; Launch</td><td contenteditable="true" class="mono">R / A</td><td contenteditable="true" class="mono">C</td><td contenteditable="true" class="mono">C</td><td contenteditable="true" class="mono">I</td></tr>
-                <tr><td>Weekly Multidisciplinary Reviews</td><td contenteditable="true" class="mono">R / A</td><td contenteditable="true" class="mono">R</td><td contenteditable="true" class="mono">C</td><td contenteditable="true" class="mono">I</td></tr>
-                <tr><td>EMR Documentation Audits</td><td contenteditable="true" class="mono">R</td><td contenteditable="true" class="mono">R</td><td contenteditable="true" class="mono">I</td><td contenteditable="true" class="mono">A</td></tr>
-                <tr><td>KPI Dashboard &amp; Leadership Reporting</td><td contenteditable="true" class="mono">R / A</td><td contenteditable="true" class="mono">C</td><td contenteditable="true" class="mono">I</td><td contenteditable="true" class="mono">I</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div id="tpl-kpi" class="tpl-pane">
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>KPI Metric</th><th>This Week</th><th>Target</th><th>Status</th></tr></thead>
-              <tbody>
-                <tr><td>Active Client Census</td><td contenteditable="true" class="mono">40</td><td class="mono">38–40</td><td><span class="badge badge-green">On Target</span></td></tr>
-                <tr><td>EMR Documentation Compliance</td><td contenteditable="true" class="mono">100%</td><td class="mono">100%</td><td><span class="badge badge-green">Clean</span></td></tr>
-                <tr><td>30-Day Client Retention</td><td contenteditable="true" class="mono">68%</td><td class="mono">≥ 65%</td><td><span class="badge badge-green">Exceeded</span></td></tr>
-                <tr><td>Scheduling Conflicts</td><td contenteditable="true" class="mono">0</td><td class="mono">&lt; 3</td><td><span class="badge badge-green">Zero Conflicts</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div id="tpl-dmaic" class="tpl-pane">
-          <div class="table-wrap">
-            <table>
-              <tbody>
-                <tr><th style="width: 200px;">D — Define</th><td contenteditable="true">Problem: High intake drop-off and 28% scheduling conflicts. Goal: ≥85% satisfaction &amp; 0 audit findings.</td></tr>
-                <tr><th>M — Measure</th><td contenteditable="true">Baseline: 47% satisfaction, 34% 30-day retention, 3.5 hrs/wk manual reporting.</td></tr>
-                <tr><th>A — Analyze</th><td contenteditable="true">Root causes: Disconnected calendars/EMR, no RACI ownership, inconsistent day 1–14 check-ins.</td></tr>
-                <tr><th>I — Improve</th><td contenteditable="true">Launched Power BI dashboard, standardized 3 treatment tracks, implemented 5-point check-in rhythm.</td></tr>
-                <tr><th>C — Control</th><td contenteditable="true">Weekly compliance sweeps &amp; automated KPI dashboard locked in 86% satisfaction &amp; 68% retention.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- TOOL 6: STAFF TRAINING & SUPERVISION TRACKER -->
-      <div id="panel-staff" class="tool-panel">
-        <div class="panel-top">
-          <div>
-            <h3>Staff Training &amp; Supervision Tracker</h3>
-            <p class="panel-desc">Built from the onboarding and supervision system used at Mountain Springs Recovery. Add staff, toggle modules, and log supervisions.</p>
-          </div>
-          <div style="display: flex; gap: 8px;" class="no-print">
-            <button class="btn btn-primary btn-sm" id="addStaffBtn" type="button">+ Add Staff Member</button>
-            <button class="btn btn-sm" onclick="window.print()" type="button">Export PDF</button>
-          </div>
-        </div>
-
-        <div class="grid-4" style="margin-bottom: 18px;">
-          <div class="card-box"><div class="field-label">Total Staff</div><div class="kpi-mini-val" id="stTotal">0</div></div>
-          <div class="card-box"><div class="field-label">Fully Trained</div><div class="kpi-mini-val" id="stDone" style="color: var(--green);">0</div></div>
-          <div class="card-box"><div class="field-label">In Onboarding</div><div class="kpi-mini-val" id="stProg" style="color: var(--amber);">0</div></div>
-          <div class="card-box"><div class="field-label">Supervisions Logged</div><div class="kpi-mini-val" id="stSup">0</div></div>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Staff Name &amp; Role</th>
-                <th>EMR &amp; HIPAA</th>
-                <th>Crisis &amp; Safety</th>
-                <th>Curriculum Shadow</th>
-                <th>Last Supervision</th>
-                <th>Status</th>
-                <th class="no-print">Action</th>
-              </tr>
-            </thead>
-            <tbody id="staffTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- TOOL 7: WEEKLY PROGRAM STATUS REPORT -->
-      <div id="panel-status" class="tool-panel">
-        <div class="panel-top">
-          <div>
-            <h3>Weekly Program Status Report</h3>
-            <p class="panel-desc">Executive weekly briefing template. Click any status pill to cycle between <strong>ON TRACK</strong>, <strong>AT RISK</strong>, and <strong>OFF TRACK</strong>, or edit any text inline.</p>
-          </div>
-          <div style="display: flex; gap: 8px;" class="no-print">
-            <button class="btn btn-sm" id="resetStatusBtn" type="button">Reset</button>
-            <button class="btn btn-primary btn-sm" onclick="window.print()" type="button">Export PDF</button>
-          </div>
-        </div>
-
-        <div class="grid-3" style="margin-bottom: 18px;">
-<div class="card-box"><div class="field-label">Program</div><div contenteditable="true" style="font-weight: 600;">Youth Treatment Program — DCH</div></div>
-          <div class="card-box"><div class="field-label">Prepared By</div><div contenteditable="true" style="font-weight: 600;">Kaylee Gassen, Program Manager</div></div>
-          <div class="card-box"><div class="field-label">Submitted To</div><div contenteditable="true" style="font-weight: 600;">Clinical Director &amp; Executive Ops</div></div>
-        </div>
-
-        <div class="grid-4" style="margin-bottom: 20px;">
-          <div class="card-box" style="display: flex; justify-content: space-between; align-items: center;">
-            <span style="font-weight: 600; font-size: 13px;">Schedule</span>
-            <button class="badge badge-green status-cycler" type="button" style="border: none; cursor: pointer;">ON TRACK</button>
-          </div>
-          <div class="card-box" style="display: flex; justify-content: space-between; align-items: center;">
-            <span style="font-weight: 600; font-size: 13px;">Compliance</span>
-            <button class="badge badge-green status-cycler" type="button" style="border: none; cursor: pointer;">ON TRACK</button>
-          </div>
-          <div class="card-box" style="display: flex; justify-content: space-between; align-items: center;">
-            <span style="font-weight: 600; font-size: 13px;">Staffing</span>
-            <button class="badge badge-amber status-cycler" type="button" style="border: none; cursor: pointer;">AT RISK</button>
-          </div>
-          <div class="card-box" style="display: flex; justify-content: space-between; align-items: center;">
-            <span style="font-weight: 600; font-size: 13px;">Outcomes</span>
-            <button class="badge badge-green status-cycler" type="button" style="border: none; cursor: pointer;">ON TRACK</button>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="card-box">
-            <h4>Accomplishments This Week</h4>
-            <ul class="exp-list" contenteditable="true" style="font-size: 13.5px;">
-              <li>Completed quarterly goal reviews for all 20 active clients with zero EMR exceptions.</li>
-              <li>New counselor finished onboarding shadow hours and led first solo group session.</li>
-              <li>Updated Q3 Independent Living Skills (ILS) curriculum modules.</li>
-            </ul>
-          </div>
-          <div class="card-box">
-            <h4>Risks, Mitigations &amp; Next Week Priorities</h4>
-            <ul class="exp-list" contenteditable="true" style="font-size: 13.5px;">
-              <li><strong>Staffing (Medium):</strong> Counselor PTO next week — float coverage confirmed on master schedule.</li>
-              <li><strong>Compliance (High):</strong> Client Medicaid renewal due Thursday — caseworker notified, tracking daily.</li>
-              <li><strong>Priority:</strong> Deliver monthly Power BI KPI briefing to Clinical Director Wednesday.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="experience">
-    <div class="container">
-      <span class="eyebrow">Track Record</span>
-      <h2>Where I've worked and what I built.</h2>
-
-      <div class="exp-item">
-        <div>
-          <div class="exp-date">JAN 2026 – PRESENT</div>
-          <div class="exp-org">Denver Children's Home</div>
-          <div class="exp-loc">Denver, CO · Group Home</div>
-        </div>
-        <div>
-          <h3>Program Manager · Youth Treatment Counselor Lead</h3>
-          <ul class="exp-list">
-            <li>Direct intensive daily operations and independent living (ILS) programming for high-needs youth.</li>
-            <li>Coordinate medical care, Medicaid renewals, education, and legal compliance across 6+ external agencies per youth with 100% audit accuracy.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <div>
-          <div class="exp-date">APR 2023 – JAN 2026</div>
-          <div class="exp-org">Denver Children's Home</div>
-          <div class="exp-loc">Denver, CO · Residential Facility</div>
-        </div>
-        <div>
-          <h3>Program Manager · Residential Youth Operations</h3>
-          <ul class="exp-list">
-            <li>Led floor operations, scheduling, staffing, and compliance across a 20-youth residential treatment facility with zero audit findings.</li>
-            <li>Facilitated 15+ weekly multidisciplinary reviews, built staff onboarding curricula, and hired/trained 8+ team members.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <div>
-          <div class="exp-date">Q1 2022 – APR 2023</div>
-          <div class="exp-org">Mountain Springs Recovery</div>
-          <div class="exp-loc">Denver, CO · Clinical Operations</div>
-        </div>
-        <div>
-          <h3>Program Manager, Clinical Operations</h3>
-          <ul class="exp-list">
-            <li>Built the recreational therapy program from scratch: recruited and trained a 9-person team, authored clinical guidelines, and managed budgets.</li>
-            <li>Led a Six Sigma DMAIC overhaul on intake and scheduling—cutting conflicts from 28% to 13%, growing admissions +15%, doubling 30-day retention (34% → 68%), and raising client satisfaction from 47% to 86%.</li>
-            <li>Built a Power BI dashboard that reduced weekly leadership reporting time from 3–4 hours to under 30 minutes.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <div>
-          <div class="exp-date">2020 – 2021</div>
-          <div class="exp-org">Tampa Community Hospital &amp; Friends House</div>
-          <div class="exp-loc">Tampa, FL &amp; Rockville, MD</div>
-        </div>
-        <div>
-          <h3>Lead Therapist &amp; Recreation Program Coordinator</h3>
-          <ul class="exp-list">
-            <li><strong>Tampa Community Hospital (2021):</strong> Managed psychiatric unit therapy scheduling, built a weekly group supervision tracker, and maintained 100% EHR compliance.</li>
-            <li><strong>Friends House Retirement Community (Summer 2020):</strong> Designed a remote COVID-19 programming model for 20 isolated residents (+20% wellbeing score) and co-authored the facility's permanent Recreation Services Manual.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="story">
-    <div class="container">
-      <span class="eyebrow">Background &amp; Approach</span>
-      <h2>My Story</h2>
-      <div class="grid-2" style="margin-top: 18px;">
-        <div style="color: var(--sub); display: flex; flex-direction: column; gap: 14px;">
-          <p>I started in recreational therapy and ended up running programs because I kept noticing operational gaps that weren't working—broken intake handoffs, missing reports, and unclear role ownership—and I couldn't leave them alone.</p>
-          <p>Five years in residential, psychiatric, and recovery healthcare builds specific habits. When a missed compliance deadline or a scheduling gap affects real people, you learn to make documentation airtight, clarify who owns every deliverable, and stay calm when things go sideways.</p>
-          <p>Today I'm looking for Project Manager, Program Manager, or Customer Success Operations roles in healthcare, life sciences, health tech, or corporate PMO environments—in Denver, remote/hybrid, or relocating to the Netherlands or Belgium.</p>
-        </div>
-        <div class="card-box">
-          <h4>Education, Certifications &amp; Stack</h4>
-          <ul class="exp-list" style="font-size: 13.5px;">
-            <li><strong>Education:</strong> B.S. in Recreational Therapy (Minor: Psychology &amp; Communications), Nova Southeastern University, 2021.</li>
-            <li><strong>Certifications:</strong> Six Sigma Black Belt, Certified Lean Specialist, Project Schedule Specialist (AIGPE), Certified Recreational Therapist (NCTRC). PMP exam scheduled early 2027.</li>
-            <li><strong>Analytics &amp; PM Tools:</strong> Power BI, DAX, Excel, Monday.com, Microsoft Teams, Google Workspace.</li>
-            <li><strong>Healthcare Systems:</strong> Kipu, MediTech, BlueStep.</li>
-            <li><strong>Languages:</strong> English (Native), Dutch (Learning).</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="quote-box">
-        <div class="quote-text">“Kaylee functioned as many parts of a whole. Without the official title, she managed the program end to end — built and ran the rec therapy track, recruited and trained the team, developed the curriculum, and handled the budget. We saw a meaningful increase in 30-day retention and new admissions that we attributed directly to what she built.”</div>
-        <div class="quote-author">— Dianne S., Supervisor · Mountain Springs Recovery</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="container">
-      <span class="eyebrow">Let's Connect</span>
-      <h2>Get in touch.</h2>
-      <p style="color: var(--sub); max-width: 600px;">I work best in environments where something is being built or fixed—where structure isn't fully there yet and someone needs to own it.</p>
-
-      <div class="contact-cards">
-        <div class="contact-item" id="copyEmailCard" role="button" tabindex="0">
-          <div class="field-label">Email (Click to Copy)</div>
-          <div style="font-weight: 600; font-size: 15px; margin: 6px 0;" id="emailDisplay">kayleegassen@gmail.com</div>
-          <div class="mono" style="font-size: 11px; color: var(--accent);" id="copyStatus">Click to copy address</div>
-        </div>
-        <a href="tel:7206333302" class="contact-item">
-          <div class="field-label">Phone</div>
-	  <div style="font-weight: 600; font-size: 15px; margin: 6px 0;">(720) 633-3302</div>
-        <div class="mono" style="font-size: 11px; color: var(--sub);">Denver, CO (MT)</div>
-        </a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener" class="contact-item">
-          <div class="field-label">LinkedIn</div>
-          <div style="font-weight: 600; font-size: 15px; margin: 6px 0;">://linkedin.com</div>
-          <div class="mono" style="font-size: 11px; color: var(--accent);">Open profile ↗</div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-      <span>Kaylee Gassen · Program Manager &amp; Healthcare Operations</span>
-      <span>Denver, CO · NL / BE Relocation Ready · © 2026</span>
-    </div>
-  </footer>
+<footer>Denver, Colorado</footer>
+</div>
 
 <script>
-  const themeBtn = document.getElementById('themeToggle');
-  themeBtn.addEventListener('click', () => {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
-    themeBtn.textContent = isDark ? 'Dark Mode' : 'Light Mode';
-  });
-
-  document.querySelectorAll('.tool-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.tool-tab').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
-      tab.classList.add('active');
-      document.getElementById(tab.dataset.target).classList.add('active');
-    });
-  });
-
-  document.querySelectorAll('.dmaic-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.dmaic-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.dmaic-pane').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById(btn.dataset.dmaic).classList.add('active');
-    });
-  });
-
-  const retStarted = document.getElementById('retStarted');
-  const retStayed = document.getElementById('retStayed');
-  const retOutput = document.getElementById('retOutput');
-  const retFeedback = document.getElementById('retFeedback');
-
-  function calcRetention() {
-    const started = parseFloat(retStarted.value);
-    const stayed = parseFloat(retStayed.value);
-    if (!started || started <= 0 || isNaN(stayed) || stayed < 0) {
-      retOutput.textContent = '—';
-      retFeedback.textContent = 'Enter two valid numbers to calculate 30-day retention.';
-      return;
-    }
-    if (stayed > started) {
-      retOutput.textContent = 'Check numbers';
-      retFeedback.textContent = 'Clients remaining cannot exceed clients who started.';
-      return;
-    }
-    const pct = ((stayed / started) * 100).toFixed(1);
-    retOutput.textContent = pct + '%';
-    if (pct >= 68) retFeedback.textContent = 'Strong retention — meets or exceeds our 68% post-overhaul benchmark.';
-    else if (pct >= 50) retFeedback.textContent = 'Moderate retention — review Day 3 and Day 7 check-in completion rates.';
-    else retFeedback.textContent = 'Below target (near 34% pre-overhaul baseline) — audit Day 1–7 onboarding friction.';
+(function(){
+  var a=document.getElementById('a'),b=document.getElementById('b'),o=document.getElementById('out');
+  function go(){
+    var x=parseFloat(a.value),y=parseFloat(b.value);
+    if(!(x>0)||isNaN(y)||y<0){o.textContent='Type in two numbers.';return}
+    if(y>x){o.textContent='Hmm, that second number can’t be bigger than the first.';return}
+    o.textContent=(Math.round(y/x*1000)/10)+'% of your new clients stayed past 30 days.';
   }
-  retStarted.addEventListener('input', calcRetention);
-  retStayed.addEventListener('input', calcRetention);
-
-  const sampleNotes = `Weekly team review with Clinical Lead, Intake Coordinator, and Floor Supervisor.\nDecided to move Tuesday group intake orientation to 10:00 AM starting next week.\nSarah will audit all 20 BlueStep client charts before Friday at 3pm.\nMarcus needs to confirm float counselor coverage for next Thursday's shift.\nApproved updated Q3 Independent Living Skills life-skills module.\nKaylee will send the monthly Power BI retention summary to the Clinical Director by Wednesday.`;
-
-  document.getElementById('loadSampleNotesBtn').addEventListener('click', () => {
-    document.getElementById('rawNotesInput').value = sampleNotes;
-  });
-  document.getElementById('clearNotesBtn').addEventListener('click', () => {
-    document.getElementById('rawNotesInput').value = '';
-    document.getElementById('formattedNotesOut').textContent = 'Cleared. Paste notes and click "Format Notes".';
-  });
-  document.getElementById('formatNotesBtn').addEventListener('click', () => {
-    const raw = document.getElementById('rawNotesInput').value.trim();
-    const type = document.getElementById('meetingType').value;
-    if (!raw) return;
-    const lines = raw.split(/\n+/).map(l => l.trim()).filter(Boolean);
-    const decisions = [], actions = [], notes = [];
-    lines.forEach(line => {
-      if (/\b(decided|approved|confirmed|agreed)\b/i.test(line)) decisions.push('• ' + line);
-      else if (/\b(will|needs to|must|follow up|by friday|by wednesday|due)\b/i.test(line)) actions.push('• [ ] ' + line);
-      else notes.push('• ' + line);
-    });
-    document.getElementById('formattedNotesOut').textContent = [
-      `MEETING SUMMARY: ${type.toUpperCase()}`,
-      `DATE: ${new Date().toLocaleDateString()}`,
-      `----------------------------------------`,
-      `DECISIONS MADE:`, decisions.length ? decisions.join('\n') : '• None explicitly flagged', ``,
-      `ACTION ITEMS & OWNERS:`, actions.length ? actions.join('\n') : '• None explicitly flagged', ``,
-      `CONTEXT & NOTES:`, notes.length ? notes.join('\n') : '• None'
-    ].join('\n');
-  });
-  document.getElementById('copyFormattedBtn').addEventListener('click', function() {
-    navigator.clipboard.writeText(document.getElementById('formattedNotesOut').textContent);
-    this.textContent = 'Copied!';
-    setTimeout(() => this.textContent = 'Copy Output', 1500);
-  });
-
-  document.querySelectorAll('.sub-tab').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tpl-pane').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById(btn.dataset.tpl).classList.add('active');
-    });
-  });
-
-  document.getElementById('riskTable').addEventListener('input', () => {
-    document.querySelectorAll('#riskTable tbody tr').forEach(row => {
-      const nums = row.querySelectorAll('.risk-num');
-      const l = Math.min(5, Math.max(1, parseInt(nums.textContent) || 1));
-      const i = Math.min(5, Math.max(1, parseInt(nums.textContent) || 1));
-      const score = l * i;
-      row.querySelector('.risk-score').textContent = score;
-      const badge = row.querySelector('.risk-lvl');
-      if (score >= 10) { badge.textContent = 'HIGH'; badge.className = 'badge badge-red risk-lvl'; }
-      else if (score >= 6) { badge.textContent = 'MED'; badge.className = 'badge badge-amber risk-lvl'; }
-      else { badge.textContent = 'LOW'; badge.className = 'badge badge-green risk-lvl'; }
-    });
-  });
-
-  let staffData = [
-    { name: 'Jordan M. — Youth Counselor', m1: true, m2: true, m3: true, sup: '2026-06-18' },
-    { name: 'Elena R. — Intake Specialist', m1: true, m2: true, m3: false, sup: '2026-06-20' }
-  ];
-
-  function renderStaff() {
-    const tbody = document.getElementById('staffTableBody');
-    tbody.innerHTML = '';
-    let doneCount = 0, supCount = 0;
-    staffData.forEach((s, idx) => {
-      const complete = s.m1 && s.m2 && s.m3;
-      if (complete) doneCount++;
-      if (s.sup) supCount++;
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td contenteditable="true" onblur="staffData[${idx}].name=this.textContent">${s.name}</td>
-        <td><input type="checkbox" ${s.m1 ? 'checked' : ''} onchange="staffData[${idx}].m1=this.checked;renderStaff()"></td>
-        <td><input type="checkbox" ${s.m2 ? 'checked' : ''} onchange="staffData[${idx}].m2=this.checked;renderStaff()"></td>
-        <td><input type="checkbox" ${s.m3 ? 'checked' : ''} onchange="staffData[${idx}].m3=this.checked;renderStaff()"></td>
-        <td><input type="date" class="input" style="padding:4px 8px;font-size:12px;" value="${s.sup}" onchange="staffData[${idx}].sup=this.value;renderStaff()"></td>
-        <td><span class="badge ${complete ? 'badge-green' : 'badge-amber'}">${complete ? 'Fully Trained' : 'In Progress'}</span></td>
-        <td class="no-print"><button class="btn btn-xs" type="button" onclick="staffData.splice(${idx},1);renderStaff()">Remove</button></td>
-      `;
-      tbody.appendChild(tr);
-    });
-    document.getElementById('stTotal').textContent = staffData.length;
-    document.getElementById('stDone').textContent = doneCount;
-    document.getElementById('stProg').textContent = staffData.length - doneCount;
-    document.getElementById('stSup').textContent = supCount;
-  }
-  document.getElementById('addStaffBtn').addEventListener('click', () => {
-    staffData.push({ name: 'New Staff Member — Role', m1: true, m2: false, m3: false, sup: '' });
-    renderStaff();
-  });
-  renderStaff();
-
-  const states = [
-    { label: 'ON TRACK', cls: 'badge badge-green status-cycler' },
-    { label: 'AT RISK', cls: 'badge badge-amber status-cycler' },
-    { label: 'OFF TRACK', cls: 'badge badge-red status-cycler' }
-  ];
-  document.querySelectorAll('.status-cycler').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const cur = states.findIndex(s => s.label === btn.textContent.trim());
-      const next = states[(cur + 1) % states.length];
-      btn.textContent = next.label;
-      btn.className = next.cls;
-    });
-  });
-  document.getElementById('resetStatusBtn').addEventListener('click', () => location.reload());
-
-  document.getElementById('copyEmailCard').addEventListener('click', () => {
-    navigator.clipboard.writeText('kayleegassen@gmail.com');
-    const st = document.getElementById('copyStatus');
-    st.textContent = 'Copied to clipboard!';
-    setTimeout(() => st.textContent = 'Click to copy address', 2000);
-  });
+  a.addEventListener('input',go);b.addEventListener('input',go);
+})();
 </script>
 </body>
 </html>
